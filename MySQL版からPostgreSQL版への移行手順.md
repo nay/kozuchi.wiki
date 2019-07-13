@@ -19,3 +19,4 @@ MySQL版からPostgreSQL版への移行手順を説明します。大まかな�
 |環境変数名|必須|デフォルト値|参照箇所|説明|
 ----|----|----|----|----
 |SUPPORT_EMAIL_ADDRESS|☓|support@example.com|hosting.rb|問い合わせ先として使われるメールアドレス|
+|ROOT_URL|☓|http://localhost:3000|hosting.rb|アプリケーションのルートURL|
