@@ -14,6 +14,8 @@ MySQL版からPostgreSQL版への移行手順を説明します。大まかな�
 
 4. 必要な環境変数を設定する
 
-|環境変数名|必須|デフォルト値|説明|
-----|----|----|---- 
-|SUPPORT_EMAIL_ADDRESS|☓|support@example.com|問い合わせ先として使われるメールアドレス|
+※config/initializers/hosting.rb のデフォルト値の変更等でも同様のことができます。
+
+|環境変数名|必須|デフォルト値|参照箇所|説明|
+----|----|----|----|----
+|SUPPORT_EMAIL_ADDRESS|☓|support@example.com|config/initializers/hosting.rb|問い合わせ先として使われるメールアドレス|
