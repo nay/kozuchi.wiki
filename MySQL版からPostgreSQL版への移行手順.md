@@ -20,3 +20,5 @@ MySQL版からPostgreSQL版への移行手順を説明します。大まかな�
 ----|----|----|----|----
 |SUPPORT_EMAIL_ADDRESS|☓|support@example.com|hosting.rb|問い合わせ先として使われるメールアドレス|
 |ROOT_URL|☓|http://localhost:3000|hosting.rb|アプリケーションのルートURL|
+
+* ※LOGIN_ENGINE_SALT は非常に古い時代のログインユーザーのログインを可能にする必要がなければ無視してOKです。
