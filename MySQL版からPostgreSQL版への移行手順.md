@@ -27,6 +27,8 @@ PostgreSQL版のアプリ環境を作り、**最初のマイグレーション�
 
 ## 5. PostgreSQL版のマイグレーションを最新まで適用する
 
+> rails db:migrate
+
 ## 6. 必要な環境変数を設定する
 
 ※config/initializers/hosting.rb のデフォルト値の変更等でも同様のことができます。
