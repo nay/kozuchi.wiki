@@ -33,14 +33,4 @@ PostgreSQL版のアプリ環境を作り、**最初のマイグレーション�
 
 ## 6. 必要な環境変数を設定する
 
-※config/initializers/hosting.rb のデフォルト値の変更等でも同様のことができます。
-
-設定する必要性の高い変数は次のとおりです。
-
-|環境変数名|必須|デフォルト値|参照箇所|説明|
-----|----|----|----|----
-|SECRET_KEY_BASE|○| |secrets.yml|producation環境用。 Railsが暗号化等に利用するアプリ固有の秘密データ。|
-|SUPPORT_ EMAIL_ADDRESS|☓|support@example.com|hosting.rb|問い合わせ先として使われるメールアドレス|
-|ROOT_URL|☓|http://localhost:3000|hosting.rb|アプリケーションのルートURL|
-|SKIP_MAIL|☓|true|hosting.rb|登録時にメールを使ったアクティベーションを行いたい場合はfalseを設定してください。|
-|CONSIDER_ ALL_REQUESTS_LOCAL|☓|false|production.rb|開発環境と同じエラーログを画面でみたい時にtrueに変更可能。|
+* [環境変数](https://github.com/everyleaf/kozuchi/wiki/%E7%92%B0%E5%A2%83%E5%A4%89%E6%95%B0) の説明を参考にしてください。
