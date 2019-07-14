@@ -10,9 +10,13 @@ MySQL版からPostgreSQL版への移行手順を説明します。大まかな�
 
 * ※このスキーマではエクスポートされたデータを受け取るために boolean カラムを integer カラムとしており、そのままではアプリで利用できません。
 
-3. PostgreSQL版のマイグレーションを少なくとも 20190712111354_fix_id_seqs.rb まで当たった状態に進める
+3. 1で作ったスクリプト形式のファイルをpsqlで取り込む
 
-4. 必要な環境変数を設定する
+> psql database名 < dump.sql
+
+4. 3のインポートが行われたデータベースで、PostgreSQL版のマイグレーションを最新にする
+
+5. 必要な環境変数を設定する
 
 ※config/initializers/hosting.rb のデフォルト値の変更等でも同様のことができます。
 
@@ -20,6 +24,7 @@ MySQL版からPostgreSQL版への移行手順を説明します。大まかな�
 
 |環境変数名|必須|デフォルト値|参照箇所|説明|
 ----|----|----|----|----
+|SECRET_KEY_BASE|○| |secrets.yml|Railsが暗号化等に利用するアプリ固有の秘密データ|
 |SUPPORT_ EMAIL_ADDRESS|☓|support@example.com|hosting.rb|問い合わせ先として使われるメールアドレス|
 |ROOT_URL|☓|http://localhost:3000|hosting.rb|アプリケーションのルートURL|
 |SKIP_MAIL|☓|true|hosting.rb|登録時にメールを使ったアクティベーションを行いたい場合はfalseを設定してください。|
