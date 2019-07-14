@@ -2,27 +2,29 @@
 
 MySQL版からPostgreSQL版への移行手順を説明します。大まかな手順は以下のとおりです。
 
-1. MySQL版でデータをPostgreSQL向けにエクスポートする
+## 1. MySQL版でデータをPostgreSQL向けにエクスポートする
 
 > mysqldump -u[ユーザー名] -p [本番DB名] --compatible=postgresql  -t -c --skip-quote-names --skip-extended-insert --skip-add-locks --default-character-set=utf8  | sed "s/\\\'/\'\'/g" >  dump.sql
 
-2. PostgreSQL版のアプリ環境を作り、最初のマイグレーション（20190712043808_initial_schema.rb）までが当たった状態にする
+## 2. PostgreSQL版のアプリ環境を作り、最初のマイグレーション（20190712043808_initial_schema.rb）までが当たった状態にする
 
 * ※このスキーマではエクスポートされたデータを受け取るために boolean カラムを integer カラムとしており、そのままではアプリで利用できません。
 
-3. 1で作ったスクリプト形式のファイルをpsqlで取り込む
+## 3. 1で作ったスクリプト形式のファイルをpsqlで取り込む
 
 > psql database名 < dump.sql
 
-4. 3でインポートしたデータベースで以下のSQLを実行し、不要なマイグレーションの情報を削除する
+## 4. 不要なマイグレーションの情報を削除する
+
+3でインポートしたデータベースで以下のSQLを実行してください。
 
 > DELETE FROM schema_migrations WHERE version NOT LIKE '2019%';
 
 * ※新しい（2020以降の年が冠された）マイグレーションが存在しないことを想定しています。仮に次のステップに進んでから行う場合は、条件を適切に変更してください。
 
-5. 4のデータベースで、PostgreSQL版のマイグレーションを最新まで適用する
+## 5. PostgreSQL版のマイグレーションを最新まで適用する
 
-6. 必要な環境変数を設定する
+## 6. 必要な環境変数を設定する
 
 ※config/initializers/hosting.rb のデフォルト値の変更等でも同様のことができます。
 
