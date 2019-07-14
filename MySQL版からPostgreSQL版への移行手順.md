@@ -24,7 +24,7 @@ MySQL版からPostgreSQL版への移行手順を説明します。大まかな�
 
 |環境変数名|必須|デフォルト値|参照箇所|説明|
 ----|----|----|----|----
-|SECRET_KEY_BASE|○| |secrets.yml|Railsが暗号化等に利用するアプリ固有の秘密データ|
+|SECRET_KEY_BASE|○| |secrets.yml|producation環境用。 Railsが暗号化等に利用するアプリ固有の秘密データ。|
 |SUPPORT_ EMAIL_ADDRESS|☓|support@example.com|hosting.rb|問い合わせ先として使われるメールアドレス|
 |ROOT_URL|☓|http://localhost:3000|hosting.rb|アプリケーションのルートURL|
 |SKIP_MAIL|☓|true|hosting.rb|登録時にメールを使ったアクティベーションを行いたい場合はfalseを設定してください。|
