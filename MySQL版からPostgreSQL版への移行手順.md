@@ -6,9 +6,12 @@ MySQL版からPostgreSQL版への移行手順を説明します。大まかな�
 
 > mysqldump -u[ユーザー名] -p [本番DB名] --compatible=postgresql  -t -c --skip-quote-names --skip-extended-insert --skip-add-locks --default-character-set=utf8  | sed "s/\\\'/\'\'/g" >  dump.sql
 
-## 2. PostgreSQL版のアプリ環境を作り、最初のマイグレーション（20190712043808_initial_schema.rb）までが当たった状態にする
+## 2. インポート可能なPostgreSQL版のアプリ環境を作る
 
-* ※このスキーマではエクスポートされたデータを受け取るために boolean カラムを integer カラムとしており、そのままではアプリで利用できません。
+PostgreSQL版のアプリ環境を作り、**最初のマイグレーション（20190712043808_initial_schema.rb）までが当たった状態**にしてください。
+
+* ※それより後のマイグレーションを当てた状態では、1でエクスポートしたファイルをインポートできません。
+* ※このスキーマではエクスポートされたデータを受け取るために boolean カラムを integer カラムとしているため、そのままではアプリで利用できません。
 
 ## 3. 1で作ったスクリプト形式のファイルをpsqlで取り込む
 
